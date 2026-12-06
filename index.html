@@ -940,31 +940,30 @@
 
         <hr aria-hidden="true">
 
-        <!-- Section 2: Holdings Allocation Ledger -->
+    <!-- Section 2: Holdings Allocation Ledger -->
         <section aria-labelledby="holdings-heading">
-    <h2 id="holdings-heading" class="heading">
-        <span class="heading-title">Holdings</span>
-        <span class="heading-meta">(allocation)</span>
-    </h2>
+            <h2 id="holdings-heading" class="heading">
+                <span class="heading-title">Holdings</span>
+                <span class="heading-meta">(allocation)</span>
+            </h2>
 
-    <ul id="holdings" class="holdings" aria-label="Portfolio holdings">
-        <!-- Order doesn't matter here; the script below will sort them automatically -->
-        <li style="--weight: 12.2%;"><span class="name">Microsoft</span> <span class="val">12.2%</span></li>
-        <li style="--weight: 50.6%;"><span class="name">SpaceX</span> <span class="val">50.6%</span></li>
-        <li style="--weight: 11.5%;"><span class="name">Alphabet</span> <span class="val">11.5%</span></li>
-        <li style="--weight: 10.0%;"><span class="name">Anthropic</span> <span class="val">10.0%</span>
-        </li>
-        <li style="--weight: 7.8%;"><span class="name">OpenAI<sup><a href="#footnote-fmv"
-                        role="doc-noteref" aria-label="Private valuation note for OpenAI">*</a></sup></span>
-            <span class="val">7.8%</span>
-        </li>
-        <li style="--weight: 5.4%;"><span class="name">Tesla</span> <span class="val">5.4%</span></li>
-        <li style="--weight: 2.5%;"><span class="name">Zipline<sup><a href="#footnote-fmv"
-                        role="doc-noteref" aria-label="Private valuation note for Zipline">*</a></sup></span>
-            <span class="val">2.5%</span>
-        </li>
-    </ul>
-</section>
+            <ul id="holdings" class="holdings" aria-label="Portfolio holdings">
+                <!-- Baseline HTML order MUST match the API data order (SpaceX first) -->
+                <li style="--weight: 50.6%;"><span class="name">SpaceX</span> <span class="val">50.6%</span></li>
+                <li style="--weight: 12.2%;"><span class="name">Microsoft</span> <span class="val">12.2%</span></li>
+                <li style="--weight: 11.5%;"><span class="name">Alphabet</span> <span class="val">11.5%</span></li>
+                <li style="--weight: 10.0%;"><span class="name">Anthropic</span> <span class="val">10.0%</span></li>
+                <li style="--weight: 7.8%;"><span class="name">OpenAI<sup><a href="#footnote-fmv"
+                                role="doc-noteref" aria-label="Private valuation note for OpenAI">*</a></sup></span>
+                    <span class="val">7.8%</span>
+                </li>
+                <li style="--weight: 5.4%;"><span class="name">Tesla</span> <span class="val">5.4%</span></li>
+                <li style="--weight: 2.5%;"><span class="name">Zipline<sup><a href="#footnote-fmv"
+                                role="doc-noteref" aria-label="Private valuation note for Zipline">*</a></sup></span>
+                    <span class="val">2.5%</span>
+                </li>
+            </ul>
+        </section>
 
         <hr aria-hidden="true">
 
@@ -980,12 +979,6 @@
                 Informational only.</p>
         </footer>
     </main>
-
-    <!-- 
-    ===========================================================================
-    SECTION 4: VANILLA JS ENGINE (UNCONDITIONAL RUNTIME & TOUCH PARITY)
-    ===========================================================================
-  -->
     <!-- 
 ===========================================================================
 SECTION 4: VANILLA JS ENGINE (UNCONDITIONAL RUNTIME & TOUCH PARITY)
