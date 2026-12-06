@@ -1,321 +1,1221 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="pending">
 
 <head>
+    <!-- 
+    ===========================================================================
+    SECTION 1: SITE METADATA, SECURITY & ANALYTICS CONFIGURATION
+    ===========================================================================
+  -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>loading…</title>
-    <meta name="theme-color" content="#0b0b0d">
-    <link rel="icon" id="icon" href="data:,">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    base-uri 'none';
+    object-src 'none';
+    form-action 'none';
+    worker-src 'none';
+    manifest-src 'self';
+    connect-src 'self' https://arkipelagos-api.nkumar79.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net;
+    img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net;
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    font-src 'self' https://fonts.gstatic.com data:;
+    script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com;
+    script-src-attr 'none';
+    upgrade-insecure-requests;
+  ">
+    <meta name="referrer" content="no-referrer">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="color-scheme" content="light dark">
+
+    <!-- Standalone Web App Integration -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Arkipelagos">
+
+    <!-- Core Metadata -->
+    <title>Arkipelagos</title>
+    <meta name="description" content="Arkipelagos — Patient, concentrated, long-only owners.">
+    <meta name="author" content="Arkipelagos">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://www.arkipelagos.com/">
+
+    <!-- Favicon & Apple Touch Icons -->
+    <meta id="theme-color-light" name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta id="theme-color-dark" name="theme-color" content="#0a0a0d" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cstyle%3Epath%7Bfill:%23111113%7D@media(prefers-color-scheme:dark)%7Bpath%7Bfill:%23fcfcfd%7D%7D%3C/style%3E%3Cpath d='M50 12 84 88H69l-8-20H39l-8 20H16L50 12Zm0 27-7 18h14L50 39Z'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0a0d'/%3E%3Cpath fill='%23fcfcfd' d='M50 16 80 84H67l-7-18H40l-7 18H20L50 16Zm0 24-6 16h12L50 40Z'/%3E%3C/svg%3E">
+
+    <!-- Fonts & Transport Preconnections -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link id="inter-font" rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap">
+
+    <!-- OpenGraph & Twitter Social Previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Arkipelagos">
+    <meta property="og:title" content="Arkipelagos">
+    <meta property="og:description" content="Arkipelagos — Patient, concentrated, long-only owners.">
+    <meta property="og:url" content="https://www.arkipelagos.com/">
+    <meta property="og:image" content="https://www.arkipelagos.com/og.png">
+    <meta property="og:image:secure_url" content="https://www.arkipelagos.com/og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Arkipelagos">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Arkipelagos">
+    <meta name="twitter:description" content="Arkipelagos — Patient, concentrated, long-only owners.">
+    <meta name="twitter:image" content="https://www.arkipelagos.com/og.png">
+    <meta name="twitter:image:alt" content="Arkipelagos">
+
+    <!-- Schema.org Institutional JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Arkipelagos",
+      "url": "https://www.arkipelagos.com/",
+      "description": "Arkipelagos — Patient, concentrated, long-only owners.",
+      "foundingDate": "2010-09-07",
+      "logo": "https://www.arkipelagos.com/og.png"
+    }
+  </script>
+
+    <!-- Google Analytics GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8MRY99NLBK"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+
+        gtag("consent", "default", {
+            ad_storage: "denied",
+            analytics_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+            wait_for_update: 500
+        });
+
+        gtag("js", new Date());
+        gtag("config", "G-8MRY99NLBK", {
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false
+        });
+    </script>
+
+    <!-- If JS is off, the numbers never get fetched, so let the bars animate with the HTML values -->
+    <noscript>
+        <style>
+            .pending .holdings li::before {
+                animation-play-state: running !important;
+            }
+        </style>
+    </noscript>
+
+    <!-- 
+    ===========================================================================
+    SECTION 2: EXECUTIVE DESIGN SYSTEM & STYLESHEET
+    ===========================================================================
+  -->
     <style>
+        /* Zero-CLS Fallback Font Metric Alignment */
+        @font-face {
+            font-family: "Inter Fallback";
+            src: local("Arial"), local("Helvetica"), local("Segoe UI");
+            size-adjust: 98.2%;
+            ascent-override: 95.0%;
+            descent-override: 22.0%;
+            line-gap-override: 0%;
+        }
+
+        /* Core System Tokens */
         :root {
-            color-scheme: light dark;
+            --bg: #ffffff;
+            --fg-strong: #111113;
+            --fg: #383940;
+            --muted: #666872;
+            --muted-soft: #848692;
+
+            --line: rgba(17, 17, 19, 0.07);
+
+            /* Allocation Bar Fills & Warm Titanium Palette */
+            --bar-start: rgba(17, 17, 19, 0.055);
+            --bar-end: rgba(17, 17, 19, 0.008);
+
+            --bar-hover-start: rgba(168, 155, 141, 0.16);
+            --bar-hover-end: rgba(168, 155, 141, 0.03);
+            --bar-edge-hover: rgba(168, 155, 141, 0.28);
+
+            --spotlight: rgba(17, 17, 19, 0.012);
+            --vignette: rgba(17, 17, 19, 0.015);
+
+            /* Metric Rhythm Tokens */
+            --space-1: 0.50rem;
+            --space-2: 1.00rem;
+            --space-3: 1.50rem;
+            --space-4: 2.25rem;
+            --space-5: 3.50rem;
+
+            --space-divider: clamp(1.10rem, 2.5vh, 1.85rem);
+            --space-row: 0.52rem;
+
+            --font-body: "Inter", "Inter Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --fs-fine: clamp(0.72rem, 0.68rem + 0.18vw, 0.80rem);
+            --fs-body: clamp(0.92rem, 0.88rem + 0.20vw, 1.00rem);
+            --fs-head: clamp(1.05rem, 0.98rem + 0.35vw, 1.20rem);
+            --fs-sub: clamp(1.12rem, 1.02rem + 0.38vw, 1.28rem);
+            --fs-display: clamp(2.45rem, 1.85rem + 2.7vw, 3.75rem);
+
+            --track-display: -0.055em;
+            --track-tight: -0.018em;
+            --track-body: -0.011em;
+
+            --radius: 0.375rem;
+            --radius-sm: 0.25rem;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --dur-1: 180ms;
+            --dur-2: 240ms;
+            --dur-3: 640ms;
+            --dur-4: 1850ms;
+            /* Unhurried institutional expansion */
+            --stagger: 80ms;
+            /* Cadenced row offset */
+
+            --page-max: 35.50rem;
+            --pad: clamp(1.25rem, 6vw, 3.50rem);
+
+            --font-features-display: "cv05" 1, "cv08" 1, "ss01" 1;
+            --font-features-numeric: "tnum" 1, "lnum" 1, "zero" 1, "cv05" 1;
         }
 
-        html,
-        body {
-            height: 100%;
-            margin: 0;
-        }
+        /* OKLCH Perceptual Color Space Integration */
+        @supports (color: oklch(0% 0 0)) {
+            :root {
+                --bg: oklch(1 0 0);
+                --fg-strong: oklch(0.120 0.012 260);
+                --fg: oklch(0.300 0.010 260);
+                --muted: oklch(0.500 0.008 260);
+                --muted-soft: oklch(0.580 0.008 260);
 
-        body {
-            background: #ffffff;
-            color: CanvasText;
-        }
+                --line: oklch(0.120 0.012 260 / 0.07);
 
-        @media (prefers-color-scheme: dark) {
-            body {
-                background: #0a0a0d;
+                --bar-start: oklch(0.120 0.012 260 / 0.055);
+                --bar-end: oklch(0.120 0.012 260 / 0.008);
+
+                --bar-hover-start: oklch(0.680 0.022 68 / 0.16);
+                --bar-hover-end: oklch(0.680 0.022 68 / 0.03);
+                --bar-edge-hover: oklch(0.680 0.022 68 / 0.28);
+
+                --spotlight: oklch(0.120 0.012 260 / 0.012);
+                --vignette: oklch(0.120 0.012 260 / 0.015);
             }
         }
 
-        /* one iframe per page, only the active one is visible */
-        #stage,
-        .page-frame {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
+        /* Dark Mode Extensions */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0a0a0d;
+                --fg-strong: #fcfcfd;
+                --fg: #d4d5db;
+                --muted: #989aa6;
+                --muted-soft: #7d7f8c;
+
+                --line: rgba(252, 252, 253, 0.08);
+
+                --bar-start: rgba(252, 252, 253, 0.065);
+                --bar-end: rgba(252, 252, 253, 0.010);
+
+                --bar-hover-start: rgba(228, 220, 207, 0.14);
+                --bar-hover-end: rgba(228, 220, 207, 0.03);
+                --bar-edge-hover: rgba(228, 220, 207, 0.24);
+
+                --spotlight: rgba(252, 252, 253, 0.02);
+                --vignette: rgba(0, 0, 0, 0.28);
+            }
+
+            @supports (color: oklch(0% 0 0)) {
+                :root {
+                    --bg: oklch(0.090 0.005 260);
+                    --fg-strong: oklch(0.988 0.002 90);
+                    --fg: oklch(0.830 0.006 260);
+                    --muted: oklch(0.620 0.006 260);
+                    --muted-soft: oklch(0.530 0.006 260);
+
+                    --line: oklch(0.988 0.002 90 / 0.08);
+
+                    --bar-start: oklch(0.988 0.002 90 / 0.065);
+                    --bar-end: oklch(0.988 0.002 90 / 0.010);
+
+                    --bar-hover-start: oklch(0.880 0.018 70 / 0.14);
+                    --bar-hover-end: oklch(0.880 0.018 70 / 0.03);
+                    --bar-edge-hover: oklch(0.880 0.018 70 / 0.24);
+
+                    --spotlight: oklch(0.988 0.002 90 / 0.02);
+                    --vignette: oklch(0 0 0 / 0.28);
+                }
+            }
+
+            body {
+                font-weight: 385;
+            }
+
+            .title {
+                font-weight: 680;
+                font-variation-settings: "opsz" 36;
+            }
         }
 
-        .page-frame {
-            visibility: hidden;
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
         }
 
-        .page-frame.on {
-            visibility: visible;
+        ::selection {
+            color: var(--bg);
+            background: var(--fg-strong);
         }
 
-        /* only shown if the page can't be fetched */
-        .error {
-            display: none;
-            position: fixed;
-            inset: 0;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: .75rem;
-            padding: 1.5rem;
-            text-align: center;
-            font: 15px/1.5 system-ui, sans-serif;
+        html {
+            font-size: 100%;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            background: var(--bg);
+            scroll-behavior: smooth;
+            color-scheme: light dark;
         }
 
-        body.failed .error {
+        body {
+            min-width: 17.5rem;
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0;
+            padding: var(--pad);
+            padding-top: max(var(--pad), env(safe-area-inset-top));
+            padding-right: max(var(--pad), env(safe-area-inset-right));
+            padding-bottom: max(var(--pad), env(safe-area-inset-bottom));
+            padding-left: max(var(--pad), env(safe-area-inset-left));
+            color: var(--fg);
+            background:
+                radial-gradient(120rem 70rem at 50% -45rem, var(--spotlight), transparent 60%),
+                var(--bg);
+            font-family: var(--font-body);
+            font-optical-sizing: auto;
+            font-feature-settings: var(--font-features-numeric);
+            -webkit-font-feature-settings: var(--font-features-numeric);
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+            line-height: 1.55;
+            overflow-x: hidden;
+            overflow-wrap: break-word;
+            position: relative;
+            isolation: isolate;
+            touch-action: manipulation;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-tap-highlight-color: transparent;
             display: flex;
+            flex-direction: column;
         }
 
-        .error code {
-            font-size: .75rem;
-            opacity: .6;
-            word-break: break-all;
+        .page {
+            position: relative;
+            z-index: 1;
+            width: min(100%, var(--page-max));
+            margin-inline: auto;
+            margin-block: clamp(1.25rem, 4vh, 2.50rem);
+            padding-block-end: clamp(1.50rem, 4vh, 3.00rem);
+        }
+
+        /* Universal Display Centering for Laptops and Desktop Monitors */
+        @media (min-height: 40rem) {
+            .page {
+                margin-block: auto;
+            }
+        }
+
+        /* Mobile Ergonomics & Viewport Adapters */
+        @media (max-width: 48rem),
+        (max-height: 48rem) {
+            :root {
+                --pad: clamp(0.95rem, 4.2vw, 1.35rem);
+                --space-divider: clamp(0.75rem, 2.0vh, 1.15rem);
+                --space-row: 0.46rem;
+                --fs-display: clamp(2.15rem, 1.75rem + 2.5vw, 2.90rem);
+                --fs-sub: clamp(1.02rem, 0.94rem + 0.30vw, 1.18rem);
+            }
+
+            .perf li,
+            .holdings li {
+                min-height: 2.35rem;
+            }
+        }
+
+        /* Ambient Cursor Spotlight Layer (Fine Pointer Only) */
+        .spotlight-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            transform: translateZ(0);
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            background: radial-gradient(46rem circle at var(--mouse-x, 50%) var(--mouse-y, 18%),
+                    var(--spotlight),
+                    transparent 66%);
+            contain: strict;
+        }
+
+        @media (hover: none) or (pointer: coarse) {
+            .spotlight-layer {
+                display: none !important;
+            }
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, transparent 60%, var(--vignette) 100%);
+        }
+
+        /* Grain/Noise Overlay */
+        .noise-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 99;
+            pointer-events: none;
+            opacity: 0.012;
+            mix-blend-mode: overlay;
+            transform: translateZ(0);
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            contain: strict;
+        }
+
+        h1,
+        h2,
+        p,
+        ul,
+        li {
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--fg-strong);
+            outline-offset: 3px;
+        }
+
+        #main:focus,
+        #footnote-fmv:focus {
+            outline: none;
+        }
+
+        /* Asymmetric Superscript Note Ref (Prevents Text Intrusion) */
+        sup {
+            font-size: 0.68em;
+            line-height: 0;
+            vertical-align: baseline;
+            position: relative;
+            top: -0.45em;
+        }
+
+        sup a {
+            position: relative;
+            display: inline-block;
+            padding: 0 0.15em;
+            color: var(--muted);
+            text-align: center;
+            border-radius: 2px;
+            -webkit-tap-highlight-color: transparent;
+            transition: color var(--dur-1) ease;
+        }
+
+        sup a::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            inset-inline-start: -0.20rem;
+            width: 2.25rem;
+            height: 2.25rem;
+            transform: translateY(-50%);
+        }
+
+        sup a:hover,
+        sup a:focus-visible {
+            color: var(--fg-strong);
+        }
+
+        sup a:focus-visible {
+            outline-offset: 1px;
+        }
+
+        sup a:focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        #footnote-fmv:target {
+            scroll-margin-block: 2rem;
+        }
+
+        .skip {
+            position: fixed;
+            inset-block-start: -4rem;
+            inset-inline-start: 0;
+            z-index: 9999;
+            padding: var(--space-1) var(--space-2);
+            color: var(--bg);
+            background: var(--fg-strong);
+            font-weight: 700;
+            transition: inset-block-start 180ms ease;
+        }
+
+        .skip:focus-visible {
+            inset-block-start: 0;
+            outline: 3px solid var(--fg-strong);
+            outline-offset: 2px;
+        }
+
+        @keyframes entrance {
+            from {
+                opacity: 0;
+                transform: translateY(0.30rem);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bar-grow {
+            from {
+                transform: scaleX(0);
+            }
+
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        header,
+        section,
+        footer {
+            animation: entrance var(--dur-3) var(--ease) both;
+        }
+
+        header {
+            animation-delay: 30ms;
+            padding-block-start: clamp(0.10rem, 0.8vh, var(--space-1));
+        }
+
+        section:nth-of-type(1) {
+            animation-delay: 90ms;
+        }
+
+        section:nth-of-type(2) {
+            animation-delay: 150ms;
+        }
+
+        footer {
+            animation-delay: 210ms;
+        }
+
+        .title,
+        .heading {
+            text-wrap: balance;
+        }
+
+        .subtitle,
+        .note {
+            text-wrap: pretty;
+        }
+
+        .title {
+            margin-block-end: var(--space-1);
+            color: var(--fg-strong);
+            font-size: var(--fs-display);
+            font-weight: 700;
+            font-variation-settings: "opsz" 36;
+            font-feature-settings: var(--font-features-display);
+            -webkit-font-feature-settings: var(--font-features-display);
+            letter-spacing: var(--track-display);
+            line-height: 0.98;
+            text-rendering: geometryPrecision;
+        }
+
+        .subtitle {
+            color: var(--fg);
+            font-size: var(--fs-sub);
+            font-weight: 400;
+            font-variation-settings: "opsz" 18;
+            letter-spacing: var(--track-tight);
+            line-height: 1.35;
+        }
+
+        hr {
+            width: 100%;
+            height: 1px;
+            margin-block: var(--space-divider);
+            margin-inline: 0;
+            border: 0;
+            background: linear-gradient(90deg, transparent 0%, var(--line) 25%, var(--line) 75%, transparent 100%);
+            opacity: 0.70;
+        }
+
+        .heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: var(--space-2);
+            padding-block-end: 0.38rem;
+            margin-block: 0 0.45rem;
+            border-bottom: 1px solid var(--line);
+            line-height: 1.20;
+        }
+
+        .heading-title {
+            color: var(--muted);
+            font-size: var(--fs-fine);
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .heading-meta {
+            color: var(--muted-soft);
+            font-size: var(--fs-fine);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .perf,
+        .holdings {
+            list-style: none;
+            margin-block: 0.20rem;
+            font-size: var(--fs-body);
+            font-variation-settings: "opsz" 16;
+            font-feature-settings: var(--font-features-numeric);
+            -webkit-font-feature-settings: var(--font-features-numeric);
+            letter-spacing: var(--track-body);
+        }
+
+        .perf li,
+        .holdings li {
+            --weight: 0%;
+            --delay-idx: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-2);
+            min-height: 2.45rem;
+            margin: 0 calc(var(--space-1) * -1) 0.08rem;
+            padding: var(--space-row) var(--space-2);
+            overflow: hidden;
+            color: var(--fg);
+            background: transparent;
+            border-radius: var(--radius);
+            cursor: default;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .perf li:first-child .name {
+            font-weight: 600;
+            color: var(--fg-strong);
+        }
+
+        .perf li:first-child .val {
+            font-weight: 700;
+            color: var(--fg-strong);
+        }
+
+        .perf li:not(:first-child) {
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .perf li:not(:first-child) .val {
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .perf li .name,
+        .holdings li .name {
+            position: relative;
+            z-index: 1;
+            flex: 1 1 auto;
+            min-width: 0;
+            padding-inline-end: 0.25rem;
+            font-weight: 400;
+            white-space: nowrap;
+            overflow: visible;
+            transition: color var(--dur-1) ease, font-weight var(--dur-1) ease;
+        }
+
+        /* Unified Bold & Full-Scale MOIC Modifier (Natural 1-space typographic flow) */
+        .moic-meta {
+            font-size: inherit;
+            font-weight: 600;
+            color: var(--fg-strong);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums lining-nums;
+            font-feature-settings: var(--font-features-numeric);
+            -webkit-font-feature-settings: var(--font-features-numeric);
+        }
+
+        /* Small Screen (<360px) Scaling for Row Balance */
+        @media (max-width: 22.5rem) {
+            .moic-meta {
+                font-size: 0.88em;
+            }
+        }
+
+        .perf li .val,
+        .holdings li .val {
+            position: relative;
+            z-index: 1;
+            flex: 0 0 auto;
+            font-variant-numeric: tabular-nums lining-nums;
+            font-feature-settings: var(--font-features-numeric);
+            -webkit-font-feature-settings: var(--font-features-numeric);
+            font-weight: 500;
+            white-space: nowrap;
+            transition: color var(--dur-1) ease, font-weight var(--dur-1) ease;
+        }
+
+        /* Allocation Bar Hardware Acceleration */
+        .holdings li::before {
+            content: "";
+            position: absolute;
+            inset-block: 0;
+            inset-inline-start: 0;
+            z-index: 0;
+            width: var(--weight);
+            pointer-events: none;
+            background: linear-gradient(90deg, var(--bar-start) 0%, var(--bar-end) 100%);
+            border-radius: var(--radius);
+            box-shadow: inset -1px 0 0 var(--line);
+            transform: scaleX(0);
+            transform-origin: 0% 50%;
+            -webkit-transform-origin: 0% 50%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            transition: background var(--dur-1) ease, box-shadow var(--dur-1) ease, opacity var(--dur-2) ease;
+            opacity: 0.85;
+            animation: bar-grow var(--dur-4) var(--ease) both;
+            animation-delay: calc((var(--delay-idx) * var(--stagger)) + 180ms);
+            will-change: transform;
+        }
+
+        /* Hold the bars at zero until the Worker numbers have been applied (or the fetch has failed) */
+        .pending .holdings li::before {
+            animation-play-state: paused;
+        }
+
+        /* Unified Hover, Active & Touch States: Full Desktop & Mobile Parity */
+        .holdings li:hover::before,
+        .holdings li:active::before,
+        .holdings li.is-touched::before,
+        .holdings li.is-selected::before {
+            background: linear-gradient(90deg, var(--bar-hover-start) 0%, var(--bar-hover-end) 100%) !important;
+            box-shadow: inset -1px 0 0 var(--bar-edge-hover) !important;
+            opacity: 1.0 !important;
+        }
+
+        /* Company Name: 400 -> 520 */
+        .holdings li:hover .name,
+        .holdings li:active .name,
+        .holdings li.is-touched .name,
+        .holdings li.is-selected .name {
+            color: var(--fg-strong) !important;
+            font-weight: 520 !important;
+            font-variation-settings: "opsz" 16 !important;
+        }
+
+        /* Allocation %: 500 -> 600 */
+        .holdings li:hover .val,
+        .holdings li:active .val,
+        .holdings li.is-touched .val,
+        .holdings li.is-selected .val {
+            color: var(--fg-strong) !important;
+            font-weight: 600 !important;
+            font-variation-settings: "opsz" 16 !important;
+            font-feature-settings: var(--font-features-numeric) !important;
+            -webkit-font-feature-settings: var(--font-features-numeric) !important;
+        }
+
+        footer.notes {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .note {
+            display: block;
+            margin-block: 0.18rem;
+            color: var(--muted);
+            font-size: var(--fs-body);
+            font-variant-numeric: tabular-nums lining-nums;
+            font-feature-settings: var(--font-features-numeric);
+            -webkit-font-feature-settings: var(--font-features-numeric);
+            letter-spacing: var(--track-body);
+            line-height: 1.45;
+        }
+
+        .note.sm {
+            color: var(--muted-soft);
+            font-size: var(--fs-fine);
+            line-height: 1.40;
+            opacity: 0.85;
+        }
+
+        @media (max-width: 34rem) {
+
+            .perf li,
+            .holdings li {
+                margin-inline: calc(var(--space-1) * -1);
+                padding-inline: var(--space-1);
+            }
+        }
+
+        /* Windows Forced High-Contrast Support */
+        @media (forced-colors: active) {
+            body {
+                background: Canvas;
+            }
+
+            body::before,
+            body::after,
+            .noise-bg,
+            .holdings li::before,
+            .spotlight-layer {
+                display: none;
+            }
+
+            .perf li,
+            .holdings li,
+            .heading {
+                border-color: CanvasText;
+            }
+
+            hr {
+                background: CanvasText !important;
+            }
+
+            .title,
+            .heading,
+            .heading-title,
+            .perf li .val,
+            .holdings li .val {
+                color: CanvasText;
+            }
+        }
+
+        /* Print Stylesheet Overrides */
+        @page {
+            size: portrait;
+            margin: 1.2cm;
+        }
+
+        @media print {
+            :root {
+                --bg: #ffffff;
+                --fg: #000000;
+                --fg-strong: #000000;
+                --muted: #000000;
+                --muted-soft: #000000;
+                --line: #000000;
+            }
+
+            body {
+                min-height: 0;
+                padding: 0;
+                color: #000000;
+                background: #ffffff;
+                overflow: visible;
+            }
+
+            body::before,
+            body::after,
+            .noise-bg,
+            .holdings li::before,
+            .skip,
+            .spotlight-layer {
+                display: none !important;
+            }
+
+            .page {
+                width: auto;
+                max-width: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            header,
+            section,
+            footer {
+                animation: none !important;
+            }
+
+            .heading {
+                border-color: #000000;
+            }
+
+            hr {
+                background: #000000 !important;
+            }
+
+            section,
+            li {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="bar" aria-hidden="true"></div>
+    <div class="spotlight-layer" aria-hidden="true"></div>
+    <div class="noise-bg" aria-hidden="true"></div>
 
-    <div class="loader" role="status" aria-live="polite">
-        <div class="spinner"></div>
-    </div>
+    <!-- 
+    ===========================================================================
+    SECTION 3: SEMANTIC HTML5 DOM & PORTFOLIO LEDGER DATA
+    (These values are the fallback. Live numbers come from the Worker.)
+    ===========================================================================
+  -->
+    <main id="main" class="page" tabindex="-1" aria-label="Arkipelagos summary">
+        <!-- Header -->
+        <header>
+            <h1 class="title">Arkipelagos</h1>
+            <p class="subtitle">Patient, concentrated, long-only owners</p>
+        </header>
 
-    <div class="error" role="alert">
-        <div class="card">
-            <h2>couldn't load the page</h2>
-            <p>It didn't come back from the CDN or from this site. Check your connection, or the repo settings in
-                <code style="display:inline;margin:0;padding:1px 6px">index.html</code>.
+        <hr aria-hidden="true">
+
+        <!-- Section 1: Performance Ledger -->
+        <section aria-labelledby="perf-heading">
+            <h2 id="perf-heading" class="heading">
+                <span class="heading-title">Performance</span>
+                <span class="heading-meta">(annualized)</span>
+            </h2>
+
+            <ul class="perf" aria-label="Annualized performance">
+                <li style="--delay-idx: 0;">
+                    <span class="name">Net Portfolio IRR <span class="moic-meta"
+                            aria-label="5.8 times Multiple on Invested Capital">(5.8x MOIC)</span></span>
+                    <span class="val count-num" data-value="32.1" aria-label="32.1%">32.1%</span>
+                </li>
+                <li style="--delay-idx: 1;">
+                    <span class="name">Nasdaq-100 Total Return</span>
+                    <span class="val">20.1%</span>
+                </li>
+                <li style="--delay-idx: 2;">
+                    <span class="name">S&amp;P 500 Total Return</span>
+                    <span class="val">15.2%</span>
+                </li>
+            </ul>
+        </section>
+
+        <hr aria-hidden="true">
+
+        <!-- Section 2: Holdings Allocation Ledger -->
+        <section aria-labelledby="holdings-heading">
+    <h2 id="holdings-heading" class="heading">
+        <span class="heading-title">Holdings</span>
+        <span class="heading-meta">(allocation)</span>
+    </h2>
+
+    <ul id="holdings" class="holdings" aria-label="Portfolio holdings">
+        <!-- Order doesn't matter here; the script below will sort them automatically -->
+        <li style="--weight: 12.2%;"><span class="name">Microsoft</span> <span class="val">12.2%</span></li>
+        <li style="--weight: 50.6%;"><span class="name">SpaceX</span> <span class="val">50.6%</span></li>
+        <li style="--weight: 11.5%;"><span class="name">Alphabet</span> <span class="val">11.5%</span></li>
+        <li style="--weight: 10.0%;"><span class="name">Anthropic<sup><a href="#footnote-fmv"
+                        role="doc-noteref" aria-label="Private valuation note for Anthropic">*</a></sup></span>
+            <span class="val">10.0%</span>
+        </li>
+        <li style="--weight: 7.8%;"><span class="name">OpenAI<sup><a href="#footnote-fmv"
+                        role="doc-noteref" aria-label="Private valuation note for OpenAI">*</a></sup></span>
+            <span class="val">7.8%</span>
+        </li>
+        <li style="--weight: 5.4%;"><span class="name">Tesla</span> <span class="val">5.4%</span></li>
+        <li style="--weight: 2.5%;"><span class="name">Zipline<sup><a href="#footnote-fmv"
+                        role="doc-noteref" aria-label="Private valuation note for Zipline">*</a></sup></span>
+            <span class="val">2.5%</span>
+        </li>
+    </ul>
+</section>
+
+        <hr aria-hidden="true">
+
+        <!-- Section 3: Institutional Metadata & Footnotes -->
+        <footer class="notes">
+            <p class="note">
+                As of <time datetime="2026-08-07">Aug 7, 2026</time>
+                <span aria-hidden="true">·</span>
+                Inception <time datetime="2010-09-07">Sep 7, 2010</time>
             </p>
-            <code id="fail-url"></code>
-            <button class="btn" id="retry" type="button">try again</button>
-        </div>
-    </div>
+            <p id="footnote-fmv" class="note sm" role="doc-footnote" tabindex="-1">*Private holdings at fair market
+                value.
+                Informational only.</p>
+        </footer>
+    </main>
 
-    <div id="stage"></div>
+    <!-- 
+    ===========================================================================
+    SECTION 4: VANILLA JS ENGINE (UNCONDITIONAL RUNTIME & TOUCH PARITY)
+    ===========================================================================
+  -->
+    <!-- 
+===========================================================================
+SECTION 4: VANILLA JS ENGINE (UNCONDITIONAL RUNTIME & TOUCH PARITY)
+===========================================================================
+-->
+<script>
+    (function () {
+        "use strict";
 
-    <script>
-        (() => {
-            /* ───────── config ─────────
-               Pages are fetched from jsDelivr:
-                 https://cdn.jsdelivr.net/gh/<repo>@<ref>/<dir><page>.html
-               If that fails (or the URL has ?local, or you're on localhost) they come from this
-               site's own <dir> folder instead. */
-            const CONFIG = {
-                repo: "nkumar79/arkipelagos",   // GitHub repo to fetch from
-                ref: "main",                   // branch, tag or commit SHA (a SHA skips CDN cache lag)
-                dir: "",                 // folder in the repo that holds the page .html files
-                home: "arkipelagos",                 // page shown at the bare URL (pages/index.html)
-                timeout: 8000,                 // ms to wait on each source before trying the next
-                fresh: true,                   // ask GitHub for the branch's latest commit SHA, so jsDelivr never serves a stale branch cache
-                preload: [],                   // pages to load quietly in the background, e.g. ["about", "contact"]
-            };
+        // 1. Unlock native iOS Safari :active touch CSS pseudo-class
+        document.addEventListener("touchstart", function () { }, { passive: true });
 
-            const LOCAL = new URL("./", location.href).href;
-            const LOCAL_FIRST = /[?&]local\b/.test(location.search) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+        // 1b. Load numbers from the Worker (falls back to the HTML values above if it fails)
+        var API = "https://arkipelagos-api.nkumar79.workers.dev/api/numbers";
+        var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        function f1(n) { return Number(n).toFixed(1); }
 
-            const SANDBOX = "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-pointer-lock allow-modals allow-downloads allow-orientation-lock";
-            const ALLOW = "fullscreen; gamepad; autoplay; clipboard-write; accelerometer; gyroscope";
+        function applyNumbers(d) {
+            var irr = document.querySelector(".count-num");
+            irr.setAttribute("data-value", f1(d.irr));
+            irr.setAttribute("aria-label", f1(d.irr) + "%");
+            irr.textContent = f1(d.irr) + "%";
 
-            const $ = s => document.querySelector(s);
-            const stage = $("#stage");
-            const cache = new Map();      // page name -> html text
-            const pages = new Map();      // page name -> { el, ready }. iframes live for the whole session
-            const meta = new Map();       // page name -> { title, icon }
-            let token = 0, gen = 0, current = null, failUrl = "";
-            window.currentpage = CONFIG.home;   // pages can read window.parent.currentpage to know if they're visible
+            var moic = document.querySelector(".moic-meta");
+            moic.textContent = "(" + f1(d.moic) + "x MOIC)";
+            moic.setAttribute("aria-label", f1(d.moic) + " times Multiple on Invested Capital");
 
-            /* ───────── source resolution ───────── */
-            /* jsDelivr caches a branch (@main) for hours. With `fresh` on we ask GitHub which commit
-               the branch is on right now and load from that exact SHA, which jsDelivr serves
-               immediately. If GitHub can't be reached we fall back to the branch name. */
-            let lastRef = CONFIG.ref, refP = null;
-            const isSha = r => /^[0-9a-f]{40}$/i.test(r);
-            const placeholder = /^YOUR_USER\//.test(CONFIG.repo);
+            var bench = document.querySelectorAll(".perf li:not(:first-child) .val");
+            bench[0].textContent = f1(d.nasdaq) + "%";
+            bench[1].textContent = f1(d.sp) + "%";
 
-            function resolveRef(force) {
-                if (!CONFIG.fresh || isSha(CONFIG.ref) || placeholder) return Promise.resolve(lastRef = CONFIG.ref);
-                if (refP && !force) return refP;
-                return refP = (async () => {
-                    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 3500);
-                    try {
-                        const r = await fetch(`https://api.github.com/repos/${CONFIG.repo}/commits/${encodeURIComponent(CONFIG.ref)}`,
-                            { headers: { Accept: "application/vnd.github.sha" }, signal: ctl.signal, cache: "no-store" });
-                        if (!r.ok) throw new Error(r.status);
-                        const sha = (await r.text()).trim();
-                        return (lastRef = isSha(sha) ? sha : CONFIG.ref);
-                    } catch { return (lastRef = CONFIG.ref); }
-                    finally { clearTimeout(t); }
-                })();
-            }
-
-            const sources = async name => {
-                const base = `https://cdn.jsdelivr.net/gh/${CONFIG.repo}@${await resolveRef()}/`;
-                const cdn = { url: `${base}${CONFIG.dir}${name}.html`, base };
-                const local = { url: `${LOCAL}${CONFIG.dir}${name}.html`, base: LOCAL };
-                return LOCAL_FIRST ? [local, cdn] : [cdn, local];
-            };
-
-            async function timedFetch(url) {
-                const ctl = new AbortController();
-                const t = setTimeout(() => ctl.abort(), CONFIG.timeout);
-                try {
-                    const res = await fetch(url, { signal: ctl.signal, cache: CONFIG.fresh ? "no-cache" : "default" });
-                    if (!res.ok) throw new Error(res.status);
-                    return await res.text();
-                } finally { clearTimeout(t); }
-            }
-
-            // A page that says "../something.ext" (stylesheet, image, script, json...) means a file at
-            // the repo root, but ../ means nothing inside a srcdoc. Point every one at the place the
-            // page itself came from. ../ links to .html pages are left alone: the shell routes those.
-            const ASSET = /(["'])\.\.\/([\w.%\/-]+\.[A-Za-z0-9]+)\1/g;
-            const rewrite = (html, base) =>
-                html.replace(ASSET, (m, q, p) => (/\.html?$/i.test(p) ? m : `${q}${base}${p}${q}`));
-
-            // jsDelivr serves .html as text/plain, so a page can't be iframed by URL.
-            // Fetch the source and hand it to the frame as srcdoc.
-            async function getPage(name) {
-                if (cache.has(name)) return cache.get(name);
-                let lastErr;
-                const list = await sources(name);
-                failUrl = list[0].url;
-                for (const src of list) {
-                    try {
-                        const html = rewrite(await timedFetch(src.url), src.base);
-                        cache.set(name, html);
-                        return html;
-                    } catch (e) { lastErr = e; }
-                }
-                throw lastErr;
-            }
-
-            /* ───────── routing ───────── */
-            const pageFromHash = () => {
-                const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
-                return /^[\w-]+$/.test(h) ? h : CONFIG.home;
-            };
-
-            const setState = s => {
-                document.body.classList.remove("loading", "ready", "failed");
-                document.body.classList.add(s);
-            };
-
-            // keep navigation inside the shell
-            function wire(doc) {
-                doc.addEventListener("click", e => {
-                    const a = e.target.closest && e.target.closest("a[href]");
-                    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-                    const href = a.getAttribute("href");
-
-                    if (/^(https?:)?\/\//i.test(href) || /^(mailto|tel):/i.test(href)) {
-                        a.target = "_blank"; a.rel = "noopener noreferrer"; return;
-                    }
-                    if (href.startsWith("#") || href === "") return;
-
-                    e.preventDefault();
-                    const name = href.split("#")[0].split("?")[0].split("/").pop().replace(/\.html$/i, "") || CONFIG.home;
-                    const next = name === CONFIG.home ? "" : `#/${name}`;
-                    if ((location.hash || "") === next) return;
-                    location.hash = next;
-                });
-            }
-
-            /* ───────── pages ─────────
-               Each page gets its own iframe the first time it's opened and keeps it.
-               Switching only shows one and hides the rest, so nothing reloads. */
-            function purge() {
-                gen++; token++;
-                for (const { el } of pages.values()) el.remove();
-                pages.clear();
-                current = null;
-            }
-
-            function ensure(name) {          // resolves to the page's iframe, creating it if needed
-                const hit = pages.get(name);
-                if (hit) return hit.ready;
-
-                const el = document.createElement("iframe");
-                el.className = "page-frame";
-                el.title = "content";
-                el.dataset.page = name;      // pages can read window.frameElement.dataset.page
-                el.setAttribute("sandbox", SANDBOX);
-                el.setAttribute("allow", ALLOW);
-                el.setAttribute("allowfullscreen", "");
-                el.referrerPolicy = "no-referrer";
-
-                const g = gen;
-                const ready = (async () => {
-                    const html = await getPage(name);
-                    if (g !== gen) throw new Error("stale");        // purged while fetching
-                    await new Promise(done => {
-                        el.addEventListener("load", () => {
-                            const doc = el.contentDocument;
-                            if (doc) {
-                                const ic = doc.querySelector('link[rel~="icon"]');
-                                meta.set(name, { title: doc.title || "", icon: ic ? ic.href : "" });
-                                wire(doc);
-                            }
-                            done();
-                        }, { once: true });
-                        el.srcdoc = html;
-                        stage.append(el);
-                    });
-                    return el;
-                })();
-
-                const entry = { el, ready };
-                pages.set(name, entry);
-                ready.catch(() => { if (pages.get(name) === entry) pages.delete(name); el.remove(); });
-                return ready;
-            }
-
-            const idle = window.requestIdleCallback || (f => setTimeout(f, 800));
-            function preload() {
-                for (const n of CONFIG.preload || []) if (!pages.has(n)) ensure(n).catch(() => { });
-            }
-
-            function swap(name, el) {
-                for (const f of stage.children) f.classList.toggle("on", f === el);
-                current = name;
-                window.currentpage = name;
-                const m = meta.get(name) || {};
-                document.title = m.title || document.title;
-                if (m.icon) $("#icon").href = m.icon;
-                setState("ready");
-                try { el.contentWindow.focus(); } catch { }
-                idle(preload);
-            }
-
-            async function show(want) {
-                const name = want;
-                const my = ++token;
-                if (!pages.has(name)) {
-                    if (current) document.body.classList.add("busy");   // stay on the current page, thin bar only
-                    else setState("loading");                           // very first load: full loader
-                }
-                try {
-                    const el = await ensure(name);
-                    if (my !== token) return;
-                    swap(name, el);
-                } catch {
-                    if (my !== token) return;
-                    $("#fail-url").textContent = failUrl;
-                    setState("failed");
-                } finally {
-                    if (my === token) document.body.classList.remove("busy");
-                }
-            }
-
-            addEventListener("hashchange", () => show(pageFromHash()));
-            $("#retry").addEventListener("click", async () => {
-                refP = null; await resolveRef(true);
-                show(pageFromHash());
+            var rows = document.querySelectorAll(".holdings li");
+            d.holdings.forEach(function (h, i) {
+                if (!rows[i]) return;
+                rows[i].style.setProperty("--weight", f1(h.weight) + "%");
+                rows[i].querySelector(".val").textContent = f1(h.weight) + "%";
             });
 
-            show(pageFromHash());
-        })();
-    </script>
+            var p = d.asof.split("-"), t = document.querySelector("footer time");
+            t.setAttribute("datetime", d.asof);
+            t.textContent = MONTHS[+p[1] - 1] + " " + (+p[2]) + ", " + p[0];
+        }
+
+        // NEW: Function to sort the holdings dynamically
+        function sortHoldingsList() {
+            var list = document.getElementById("holdings");
+            if (!list) return;
+            
+            // Convert NodeList to Array
+            var items = Array.prototype.slice.call(list.querySelectorAll("li"));
+
+            // Sort descending by weight
+            items.sort(function(a, b) {
+                var weightA = parseFloat(a.style.getPropertyValue("--weight")) || 0;
+                var weightB = parseFloat(b.style.getPropertyValue("--weight")) || 0;
+                return weightB - weightA;
+            });
+
+            // Re-append in correct order and fix animation delays
+            items.forEach(function(item, index) {
+                item.style.setProperty("--delay-idx", index);
+                list.appendChild(item);
+            });
+        }
+
+        function loadNumbers() {
+            var ctl = new AbortController();
+            var timer = setTimeout(function () { ctl.abort(); }, 3000);
+            return fetch(API, { signal: ctl.signal, cache: "no-store" })
+                .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+                .then(function (d) {
+                    if (!d || !Array.isArray(d.holdings) || ![d.irr, d.moic, d.nasdaq, d.sp].every(isFinite) || !/^\d{4}-\d{2}-\d{2}$/.test(d.asof)) {
+                        throw new Error("bad shape");
+                    }
+                    applyNumbers(d);
+                })
+                .catch(function () { /* keep the numbers already in the HTML */ })
+                .then(function () {
+                    // ALWAYS SORT THE LIST HERE (after API applies or fallback happens)
+                    sortHoldingsList();
+                    
+                    clearTimeout(timer);
+                    document.documentElement.classList.remove("pending");
+                });
+        }
+        var numbersReady = loadNumbers();
+
+        // 2. Unconditional Mobile & Desktop Counter Engine (0.0% -> IRR)
+        var counterExecuted = false;
+        function startCounterAnimation() {
+            if (counterExecuted) return;
+            var counterEl = document.querySelector(".count-num");
+            if (!counterEl) return;
+            counterExecuted = true;
+
+            var targetVal = parseFloat(counterEl.getAttribute("data-value")) || 32.1;
+            var duration = 1600; // 1600ms Deliberate Quartic Ease-Out
+            var startDelay = 180; // Synchronized with Section 1 entrance opacity
+
+            // Prime text immediately to 0.0%
+            counterEl.textContent = "0.0%";
+
+            window.setTimeout(function () {
+                var startTime = null;
+
+                function renderFrame(timestamp) {
+                    if (!startTime) {
+                        startTime = (typeof timestamp === "number") ? timestamp : (window.performance && performance.now ? performance.now() : Date.now());
+                    }
+                    var nowTime = (typeof timestamp === "number") ? timestamp : (window.performance && performance.now ? performance.now() : Date.now());
+                    var elapsed = Math.max(0, nowTime - startTime);
+                    var progress = Math.min(elapsed / duration, 1);
+
+                    // Quartic Ease-Out: 1 - (1 - progress)^4
+                    var eased = 1 - Math.pow(1 - progress, 4);
+                    var currentNumber = (targetVal * eased).toFixed(1);
+
+                    counterEl.textContent = currentNumber + "%";
+
+                    if (progress < 1) {
+                        window.requestAnimationFrame(renderFrame);
+                    } else {
+                        counterEl.textContent = targetVal.toFixed(1) + "%";
+                    }
+                }
+
+                window.requestAnimationFrame(renderFrame);
+            }, startDelay);
+        }
+
+        // Start the counter once the Worker numbers are in (or the fetch has failed / timed out)
+        numbersReady.then(startCounterAnimation);
+
+        // 3. Desktop Ambient Cursor Spotlight (Fine Pointer Only)
+        var spotlightNode = document.querySelector(".spotlight-layer");
+        var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+        if (spotlightNode && finePointer.matches) {
+            var ticking = false;
+            window.addEventListener("pointermove", function (event) {
+                if (event.pointerType !== "mouse" || ticking) return;
+                ticking = true;
+                window.requestAnimationFrame(function () {
+                    spotlightNode.style.setProperty("--mouse-x", event.clientX + "px");
+                    spotlightNode.style.setProperty("--mouse-y", event.clientY + "px");
+                    ticking = false;
+                });
+            }, { passive: true });
+        }
+
+        // 4. Mobile Passive Touch & Tap-Selection Engine (Full Parity With Desktop Hover)
+        var holdingItems = document.querySelectorAll(".holdings li");
+        for (var i = 0; i < holdingItems.length; i++) {
+            (function (item) {
+                var startX = 0;
+                var startY = 0;
+                var isScrolling = false;
+
+                item.addEventListener("touchstart", function (e) {
+                    if (e.touches && e.touches[0]) {
+                        startX = e.touches[0].clientX;
+                        startY = e.touches[0].clientY;
+                    }
+                    isScrolling = false;
+                    item.classList.add("is-touched");
+                }, { passive: true });
+
+                item.addEventListener("touchmove", function (e) {
+                    if (e.touches && e.touches[0]) {
+                        var diffX = Math.abs(e.touches[0].clientX - startX);
+                        var diffY = Math.abs(e.touches[0].clientY - startY);
+                        if (diffX > 8 || diffY > 8) {
+                            isScrolling = true;
+                            item.classList.remove("is-touched");
+                        }
+                    }
+                }, { passive: true });
+
+                item.addEventListener("touchend", function () {
+                    if (!isScrolling) {
+                        var wasSelected = item.classList.contains("is-selected");
+                        for (var j = 0; j < holdingItems.length; j++) {
+                            holdingItems[j].classList.remove("is-selected");
+                            holdingItems[j].classList.remove("is-touched");
+                        }
+                        if (!wasSelected) {
+                            item.classList.add("is-selected");
+                        }
+                    } else {
+                        item.classList.remove("is-touched");
+                    }
+                }, { passive: true });
+
+                item.addEventListener("touchcancel", function () {
+                    item.classList.remove("is-touched");
+                    isScrolling = false;
+                }, { passive: true });
+            })(holdingItems[i]);
+        }
+
+        document.addEventListener("click", function (e) {
+            if (!e.target.closest || !e.target.closest(".holdings")) {
+                for (var k = 0; k < holdingItems.length; k++) {
+                    holdingItems[k].classList.remove("is-selected");
+                    holdingItems[k].classList.remove("is-touched");
+                }
+            }
+        });
+
+        // 5. Production Audit Engine
+        numbersReady.then(function () {
+            if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) !== -1 || window.location.hash.indexOf("debug") !== -1 || window.location.search.indexOf("debug") !== -1) {
+                // Re-select the list because the DOM elements moved during the sort
+                var currentHoldingItems = document.querySelectorAll(".holdings li");
+                var weights = [];
+                for (var w = 0; w < currentHoldingItems.length; w++) {
+                    var val = parseFloat(currentHoldingItems[w].style.getPropertyValue("--weight"));
+                    if (!isNaN(val)) weights.push(val);
+                }
+                if (weights.length > 0) {
+                    var total = parseFloat(weights.reduce(function (sum, wt) { return sum + wt; }, 0).toFixed(1));
+                    if (total !== 100.0) {
+                        console.warn("[Arkipelagos Audit] Rendered holdings allocation sum is " + total + "%; expected 100.0%.");
+                    }
+                }
+            }
+        });
+    })();
+</script>
 </body>
 
 </html>
