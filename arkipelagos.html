@@ -942,37 +942,51 @@
 
         <!-- Section 2: Holdings Allocation Ledger -->
         <section aria-labelledby="holdings-heading">
-            <h2 id="holdings-heading" class="heading">
-                <span class="heading-title">Holdings</span>
-                <span class="heading-meta">(allocation)</span>
-            </h2>
+    <h2 id="holdings-heading" class="heading">
+        <span class="heading-title">Holdings</span>
+        <span class="heading-meta">(allocation)</span>
+    </h2>
 
-            <ul id="holdings" class="holdings" aria-label="Portfolio holdings">
-                <li style="--weight: 50.6%; --delay-idx: 0;"><span class="name">SpaceX</span> <span
-                        class="val">50.6%</span>
-                </li>
-                <li style="--weight: 12.2%; --delay-idx: 1;"><span class="name">Microsoft</span> <span
-                        class="val">12.2%</span>
-                </li>
-                <li style="--weight: 11.5%; --delay-idx: 2;"><span class="name">Alphabet</span> <span
-                        class="val">11.5%</span>
-                </li>
-                <li style="--weight: 10.0%; --delay-idx: 3;"><span class="name">Anthropic<sup><a href="#footnote-fmv"
-                                role="doc-noteref" aria-label="Private valuation note for Anthropic">*</a></sup></span>
-                    <span class="val">10.0%</span>
-                </li>
-                <li style="--weight: 7.8%; --delay-idx: 4;"><span class="name">OpenAI<sup><a href="#footnote-fmv"
-                                role="doc-noteref" aria-label="Private valuation note for OpenAI">*</a></sup></span>
-                    <span class="val">7.8%</span>
-                </li>
-                <li style="--weight: 5.4%; --delay-idx: 5;"><span class="name">Tesla</span> <span
-                        class="val">5.4%</span></li>
-                <li style="--weight: 2.5%; --delay-idx: 6;"><span class="name">Zipline<sup><a href="#footnote-fmv"
-                                role="doc-noteref" aria-label="Private valuation note for Zipline">*</a></sup></span>
-                    <span class="val">2.5%</span>
-                </li>
-            </ul>
-        </section>
+    <ul id="holdings" class="holdings" aria-label="Portfolio holdings">
+        <!-- Order doesn't matter here; the script below will sort them automatically -->
+        <li style="--weight: 12.2%;"><span class="name">Microsoft</span> <span class="val">12.2%</span></li>
+        <li style="--weight: 50.6%;"><span class="name">SpaceX</span> <span class="val">50.6%</span></li>
+        <li style="--weight: 11.5%;"><span class="name">Alphabet</span> <span class="val">11.5%</span></li>
+        <li style="--weight: 10.0%;"><span class="name">Anthropic<sup><a href="#footnote-fmv"
+                        role="doc-noteref" aria-label="Private valuation note for Anthropic">*</a></sup></span>
+            <span class="val">10.0%</span>
+        </li>
+        <li style="--weight: 7.8%;"><span class="name">OpenAI<sup><a href="#footnote-fmv"
+                        role="doc-noteref" aria-label="Private valuation note for OpenAI">*</a></sup></span>
+            <span class="val">7.8%</span>
+        </li>
+        <li style="--weight: 5.4%;"><span class="name">Tesla</span> <span class="val">5.4%</span></li>
+        <li style="--weight: 2.5%;"><span class="name">Zipline<sup><a href="#footnote-fmv"
+                        role="doc-noteref" aria-label="Private valuation note for Zipline">*</a></sup></span>
+            <span class="val">2.5%</span>
+        </li>
+    </ul>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const list = document.getElementById('holdings');
+        const items = Array.from(list.querySelectorAll('li'));
+
+        // Sort the list items by looking at their --weight inline style
+        items.sort((a, b) => {
+            const weightA = parseFloat(a.style.getPropertyValue('--weight'));
+            const weightB = parseFloat(b.style.getPropertyValue('--weight'));
+            return weightB - weightA; // Sorts from greatest to least
+        });
+
+        // Re-append the items to the DOM in the sorted order and apply correct delay indexes
+        items.forEach((item, index) => {
+            item.style.setProperty('--delay-idx', index);
+            list.appendChild(item);
+        });
+    });
+</script>
 
         <hr aria-hidden="true">
 
